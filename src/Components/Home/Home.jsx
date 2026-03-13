@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../../config/axios";
 
 const Home = () => {
@@ -21,9 +22,10 @@ const Home = () => {
         <h1 className="mb-8 text-3xl font-bold text-center">Our Products</h1>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {AllProducts.map((product) => (
-            <div
+            <Link
               key={product.id}
-              className="overflow-hidden transition-shadow duration-300 bg-white rounded-lg shadow-lg hover:shadow-xl"
+              to={`/product/${product.id}`}
+              className="overflow-hidden transition-shadow duration-300 bg-white rounded-lg shadow-lg hover:shadow-xl block"
             >
               <div className="aspect-w-16 aspect-h-9">
                 <img
@@ -50,7 +52,7 @@ const Home = () => {
                   Stock: {product.stock}
                 </p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

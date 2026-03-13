@@ -1,13 +1,22 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 const AdminLogin = () => {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Logic for login will be added here
-    console.log("Login attempt:", { name, password });
+    if (name === "admin" && password === "admin") {
+      login("fake-token");
+      navigate("/admin/manage");
+    } else {
+      setError("Invalid credentials");
+    }
   };
 
   return (
@@ -18,6 +27,7 @@ const AdminLogin = () => {
             Admin Login
           </h2>
         </div>
+        {error && <p className="text-red-500 text-center">{error}</p>}
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           <div className="-space-y-px rounded-md shadow-sm">
             <div>
